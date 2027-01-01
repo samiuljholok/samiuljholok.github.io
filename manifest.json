@@ -8,16 +8,16 @@
   "theme_color": "#0a0a14",
   "icons": [
     {
-      "src": "https://res.cloudinary.com/dgtvo6tf/image/fetch/w_192,h_192,f_png/https://samiuljholok.github.io/IMG-20270101-WA0018.webp",
+      "src": "https://res.cloudinary.com/dgtvo6tf/image/fetch/c_fill,w_192,h_192,f_png/https://samiuljholok.github.io/IMG-20270101-WA0018.webp",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/dgtvo6tf/image/fetch/w_512,h_512,f_png/https://samiuljholok.github.io/IMG-20270101-WA0018.webp",
+      "src": "https://res.cloudinary.com/dgtvo6tf/image/fetch/c_fill,w_512,h_512,f_png/https://samiuljholok.github.io/IMG-20270101-WA0018.webp",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
