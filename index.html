@@ -33,4 +33,7 @@ setTimeout(function(){var y=document.querySelectorAll('.yt');var v=document.quer
   </script><script>
 var DB=document.createElement('div');DB.style.cssText='position:fixed;top:0;left:0;right:0;background:red;color:#fff;z-index:99999;font-size:14px;padding:6px';document.body.appendChild(DB);
 setInterval(function(){var y=document.querySelectorAll('.yt');var v=document.querySelectorAll('video');DB.textContent='YT:'+y.length+' OWN:'+v.length+' YTbox:'+(y[0]?y[0].parentElement.id+'/'+y[0].parentElement.className:'nai')+' OWNbox:'+(v[0]?v[0].parentElement.id+'/'+v[0].parentElement.className:'nai')},1000);
+  </script><script>
+if(typeof DB!=='undefined')DB.remove();
+function loadYT(){if(YL)return;YL=true;var q=YQS[Math.floor(Math.random()*YQS.length)];var ord=['relevance','date','viewCount'][Math.floor(Math.random()*3)];var u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoDuration=short&maxResults=25&regionCode=BD&relevanceLanguage=bn&order='+ord+'&q='+encodeURIComponent(q)+'&key='+YK;fetch(u).then(function(r){return r.json()}).then(function(d){YL=false;if(d.error)return;var seen=ySeen();var items=(d.items||[]).filter(function(x){return seen.indexOf(x.id.videoId)<0}).slice(0,10);items.forEach(function(x){ytAdd(x.id.videoId,x.snippet.title)});if(items.length<8)setTimeout(loadYT,500)}).catch(function(){YL=false})}
   </script>
