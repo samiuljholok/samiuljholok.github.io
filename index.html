@@ -26,4 +26,6 @@ var YMIX2=setInterval(function(){var feed=document.getElementById('feed');if(!fe
   </script><script>
 if(typeof YMIX2!=='undefined')clearInterval(YMIX2);
 setInterval(function(){var feed=document.getElementById('feed');if(!feed)return;var posts=[].slice.call(feed.querySelectorAll(':scope > .post'));var yts=[].slice.call(feed.querySelectorAll(':scope > .yt'));var pi=0;for(var i=3;i<yts.length&&pi<posts.length;i+=4){if(yts[i].nextElementSibling!==posts[pi])yts[i].after(posts[pi]);pi++}},1000);
+  </script><script>
+setInterval(function(){var y0=document.querySelector('.yt');if(!y0)return;var feed=y0.parentElement;var kids=[].slice.call(feed.children);var yts=kids.filter(function(d){return d.classList.contains('yt')});var posts=kids.filter(function(d){return !d.classList.contains('yt')&&d.querySelector('video')});var pi=0;for(var i=3;i<yts.length&&pi<posts.length;i+=4){if(yts[i].nextElementSibling!==posts[pi])yts[i].after(posts[pi]);pi++}},1000);
   </script>
