@@ -23,4 +23,7 @@ function loadYT(){if(YL)return;YL=true;var q=YQS[Math.floor(Math.random()*YQS.le
   </script><script>
 if(typeof YMIX!=='undefined')clearInterval(YMIX);
 var YMIX2=setInterval(function(){var feed=document.getElementById('feed');if(!feed)return;var posts=[].slice.call(feed.querySelectorAll(':scope > .post'));var yts=[].slice.call(feed.querySelectorAll(':scope > .yt'));if(posts.length&&yts.length>=8){clearInterval(YMIX2);var yi=0,pi=0;while(yi<yts.length||pi<posts.length){for(var k=0;k<4&&yi<yts.length;k++)feed.appendChild(yts[yi++]);if(pi<posts.length)feed.appendChild(posts[pi++])}}},500);
+  </script><script>
+if(typeof YMIX2!=='undefined')clearInterval(YMIX2);
+setInterval(function(){var feed=document.getElementById('feed');if(!feed)return;var posts=[].slice.call(feed.querySelectorAll(':scope > .post'));var yts=[].slice.call(feed.querySelectorAll(':scope > .yt'));var pi=0;for(var i=3;i<yts.length&&pi<posts.length;i+=4){if(yts[i].nextElementSibling!==posts[pi])yts[i].after(posts[pi]);pi++}},1000);
   </script>
