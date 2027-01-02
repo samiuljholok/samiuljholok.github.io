@@ -47,3 +47,12 @@ setInterval(function(){var feed=document.getElementById('feed');if(!feed)return;
 var YTOP2=false;
 setInterval(function(){var y0=document.querySelector('.yt');if(!y0)return;var feed=y0.parentElement;var kids=[].slice.call(feed.children);var yts=kids.filter(function(d){return d.classList.contains('yt')});var posts=kids.filter(function(d){return !d.classList.contains('yt')&&d.querySelector('video')});if(yts.length<4||!posts.length)return;var pi=0;for(var i=3;i<yts.length&&pi<posts.length;i+=4){if(yts[i].nextElementSibling!==posts[pi])yts[i].after(posts[pi]);pi++}if(!YTOP2){YTOP2=true;feed.scrollTop=0;window.scrollTo(0,0);yts[0].scrollIntoView()}},800);
 </script>
+<script>
+var YB=[],YBT=null,YDREW=false;
+function ytAdd(id,title){var d=document.createElement('div');d.className='v yt';d.innerHTML='<iframe style="width:100%;height:72vh;border:0;border-radius:12px;background:#000" allow="autoplay; encrypted-media" allowfullscreen></iframe><p></p>';var f=d.querySelector('iframe');f.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist='+id;d.querySelector('p').innerText=title;YIO.observe(f);YB.push(d);clearTimeout(YBT);YBT=setTimeout(yInsert,400)}
+function yInsert(){var feed=document.getElementById('feed');if(!feed||!YB.length)return;var posts=[].slice.call(feed.children).filter(function(d){return !d.classList.contains('yt')});YB.forEach(function(d,i){var ref=posts[Math.floor(i/4)]||null;feed.insertBefore(d,ref)});YB=[];feed.scrollTop=0;document.querySelectorAll('.feed video').forEach(function(v){v.pause()})}
+function loadYT(){if(YL)return;YL=true;var q=YQS[Math.floor(Math.random()*YQS.length)];var u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoDuration=short&maxResults=20&regionCode=BD&relevanceLanguage=bn&q='+encodeURIComponent(q)+'&key='+YK;fetch(u).then(function(r){return r.json()}).then(function(d){YL=false;if(d.error)return;var seen=ySeen();var items=(d.items||[]).filter(function(x){return seen.indexOf(x.id.videoId)<0}).slice(0,12);if(items.length<4)items=(d.items||[]).slice(0,12);items.forEach(function(x){ytAdd(x.id.videoId,x.snippet.title)})}).catch(function(){YL=false})}
+var yDraw=draw;
+draw=function(){yDraw();YDREW=true;setTimeout(loadYT,300)};
+setInterval(function(){var feed=document.getElementById('feed');if(feed&&feed.children.length&&!feed.querySelector('.yt')&&!YL)loadYT()},2000);
+</script>
